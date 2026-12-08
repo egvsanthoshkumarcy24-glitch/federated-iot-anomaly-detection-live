@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Federated IoT">
+  <title>Federated IoT</title>
+  <rect width="64" height="64" rx="15" fill="#141813"/>
+  <!-- connectors: each client node links to the central aggregation server -->
+  <g fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="2.4" stroke-linecap="round">
+    <path d="M32 15.5 C32 22 32 25 32 29"/>
+    <path d="M15.5 45 C21 42 24.5 39.5 28 37"/>
+    <path d="M48.5 45 C43 42 39.5 39.5 36 37"/>
+  </g>
+  <!-- outer ring hinting at the shared global model -->
+  <circle cx="32" cy="34" r="10" fill="none" stroke="#8cc444" stroke-opacity=".35" stroke-width="1.6"/>
+  <!-- clients -->
+  <circle cx="32" cy="13" r="5.5" fill="#8cc444"/>
+  <circle cx="13.5" cy="46.5" r="5.5" fill="#f3a35c"/>
+  <circle cx="50.5" cy="46.5" r="5.5" fill="#ece35a"/>
+  <!-- server -->
+  <circle cx="32" cy="34" r="5.2" fill="#ffffff"/>
+  <circle cx="32" cy="34" r="2" fill="#141813"/>
+</svg>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Company Local Node</title>
+  <link rel="icon" href="/demo-ui/assets/logo.svg" type="image/svg+xml" />
+  <link rel="icon" href="/demo-ui/assets/icon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="/demo-ui/assets/icon-180.png" />
+  <link rel="preload" href="/demo-ui/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/demo-ui/fonts/jetbrains-mono-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/demo-ui/styles.css" />
+</head>
+<body class="company-page">
+  <header class="company-bar">
+    <div class="brand">
+      <img class="brand-mark" src="/demo-ui/assets/logo.svg" alt="" width="34" height="34" />
+      <div><strong>Federated IoT</strong><small>Company local node</small></div>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M11 6l-6 6 6 6"/></svg>
+      Server dashboard
+    </a>
+  </header>
+
+  <div class="company-shell">
+    <div class="company-head">
+      <div>
+        <div class="eyebrow">Company Local Node</div>
+        <h1 id="companyName">Company</h1>
+      </div>
+      <div id="companyStatus" class="badge idle">Not uploaded</div>
+    </div>
+
+    <div class="company-grid">
+      <aside class="company-side">
+        <section class="card">
+          <div class="card-head"><div><h3>Local data</h3><p class="sub">Uploaded to this node only</p></div></div>
+          <label class="drop-zone">
+            <input id="companyFile" type="file" accept=".csv,text/csv" />
+            <span class="drop-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4"/><path d="M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></span>
+            <strong id="companyFileLabel">Choose CSV file</strong>
+            <small>115 numeric features + label column</small>
+          </label>
+          <p class="cap-note" id="companyCap">Sample cap set on the server dashboard</p>
+          <p id="companyMeta" class="hint">Choose this company's CSV.</p>
+          <div id="distribution"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h3>Local test result</h3><p class="sub" id="companyResultSub">No run yet</p></div><span class="badge idle" id="companyResultBadge">Waiting</span></div>
+          <div id="companyMetrics"><div class="empty-card">Waiting for FedAvg run</div></div>
+        </section>
+      </aside>
+
+      <main class="company-main">
+        <section class="card">
+          <div class="card-head">
+            <div><h3>Parameter journey</h3><p class="sub">Local update vs. server global change per round</p></div>
+            <div class="legend"><span><i class="lg-benign"></i>Local update norm</span><span><i class="lg-attack"></i>Server global change</span></div>
+          </div>
+          <canvas id="companyParameterChart" height="220"></canvas>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><div><h3>Round details</h3><p class="sub">Most recent first</p></div></div>
+          <div id="roundJourney"><div class="empty-card">Waiting for server broadcast</div></div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <div><h3>Run history</h3><p class="sub">This company's result in every run</p></div>
+            <div class="legend"><span><i class="lg-benign"></i>F1 score</span><span><i class="lg-attack"></i>False positive rate</span></div>
+          </div>
+          <canvas id="companyMetricChart" height="220"></canvas>
+          <div id="companyRunHistory"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/demo-ui/ui.js"></script>
+  <script src="/demo-ui/company.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Python environments and caches
+.venv*/
+venv*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+
+# Dataset and generated artifacts
+/data/
+experiments/
+*.pt
+*.pth
+*.pkl
+*.npz
+*.npy
+
+# Local logs and editor state
+*.log
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node/frontend caches
+node_modules/
+dist/
